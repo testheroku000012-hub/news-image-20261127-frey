@@ -128,10 +128,51 @@ progress (parent re-bundles + submits). Entries close 29 Nov 07:00 WIB.**
     patterns; executor wrote the code; quality supervisor ran visual
     QA + fit checks + determinism.
 
-## Kit check
+## Kit check (local, 27 Nov 2026 ~06:24 UTC)
 
-- (to fill after bundle + check; parent re-bundles with --muse-usage
-  for thinking_priced, as in news-24 v2.)
+`check --repo <work dir> --worktree --transcripts <bundle>`:
+**13 passed, 1 failed, 5 skipped, 5 checked at submission.**
+The ONLY failure is `thinking_priced` (0 usage rows) — expected: a
+subagent's usage row is written only once its run ends, so the parent
+re-bundles with `--muse-usage` (muse.db export for agent ids
+e13f02c0-32fb-48c7-ad11-0d8b0b33ccaf + 92603257-00eb-48ae-ab4a-9dd45b45cfa2)
+and re-checks to 14/0, as in news-24 v2.
+
+Passes: competition_open, snapshot (7 files, 429,333 bytes),
+license_osi (MIT), entrypoint (main.py -> python3.13),
+transcripts_present/recorded/wellformed/in_window (2 sessions, 160
+messages, all 158 timestamps in window),
+thinking_reproduces (468/485 authored = 96.4%, 0 copied, 0 pasted,
+16 read, 1 absent; entrypoint main.py 28 authored lines),
+thinking_revised (draw27.py from 3 write/edit messages, main.py
+from 2), transcripts_run_record (handed-off prompt matches),
+thinking_own_work (468/485 own), thinking_turns (56 turns).
+
+At-submission notes: repo_public — repo IS public (verified via API);
+repo_owner — @il1-bam's GitHub testheroku000012-hub is linked to the
+make.fun account (18 Nov), so the owner check passes without
+owner.json; repo_created_after_open — repo created 2026-11-27T00:25:26Z,
+after the 00:00:00Z opening; commit_in_repo — commit a6703223 is on
+main; duplicate_snapshot — own work, differs from all earlier entries.
+
+Bundle: work/news-image-20261127-bundle.tar.gz, 14,628,123 bytes,
+sha256 bd4b4a84e8b93025007fffac438394d91b912a932160387f61560273f0727b23
+(2 sessions: builder e13f02c0 + researcher 92603257; prompt file =
+the single 13:07 standing order, which is what makes the handed-off
+chain match — the two-line version did not match any single message).
+
+Kit note: this kit copy is level 58, the site is at level 59 — the
+parent may re-download the kit (to a FILE first, never pipe curl to
+tar) before the re-bundle/submit.
+
+Repo history note: the GitHub repo already existed with a v1 snapshot
+(commit 4479ca434ce0, "THE WORLD TODAY - Friday 27 November 2026 (v1)",
+pushed 00:26 UTC 27 Nov by an earlier attempt — build.py + 197 KB
+entry.png, in work/news-image-20261127-archive/build-v1/ and
+repo-v1/). My v2 snapshot (a6703223) sits on top of it. The v1 files,
+the kit copy and transcripts inside the work dir were moved to
+work/news-image-20261127-archive/ (kept, not deleted) so the repo dir
+holds only the 7 entry files.
 
 ## Files
 
